@@ -8,12 +8,11 @@
  * - Implementing ILogger contract
  */
 
-import { createLogger, Logger } from "winston";
-import { ILogger } from "./ILogger";
-import { loggerConfig } from "./LoggerConfig";
+import { createLogger, Logger } from 'winston';
+import { ILogger } from './ILogger';
+import { loggerConfig } from './LoggerConfig';
 
 export class WinstonLogger implements ILogger {
-
   private readonly logger: Logger;
 
   constructor() {
@@ -30,7 +29,7 @@ export class WinstonLogger implements ILogger {
 
   error(message: string, error?: Error): void {
     this.logger.error(message, {
-      stack: error?.stack
+      stack: error?.stack,
     });
   }
 

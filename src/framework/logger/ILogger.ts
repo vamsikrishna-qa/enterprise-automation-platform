@@ -6,12 +6,11 @@
  * specific logging library.
  */
 export interface ILogger {
+  info(message: string): void;
 
-    info(message: string): void;
+  warn(message: string): void;
 
-    warn(message: string): void;
+  error(message: string, error?: Error): void;
 
-    error(message: string, error?: Error): void;
-
-    debug(message: string): void;
+  debug(message: string): void;
 }

@@ -5,12 +5,11 @@
  ****************************************************/
 
 export enum LoggerLevel {
+  INFO = 'info',
 
-    INFO = "info",
+  WARN = 'warn',
 
-    WARN = "warn",
+  ERROR = 'error',
 
-    ERROR = "error",
-
-    DEBUG = "debug"
-} 
+  DEBUG = 'debug',
+}

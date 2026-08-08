@@ -1,27 +1,27 @@
-import { transports, format } from "winston";
+import { transports, format } from 'winston';
 
 export const loggerConfig = {
-    level: process.env.LOG_LEVEL ?? "info",
+  level: process.env.LOG_LEVEL ?? 'info',
 
-    format: format.combine(
-        format.timestamp({
-            format: "YYYY-MM-DD HH:mm:ss"
-        }),
-        format.errors({
-            stack: true
-        }),
-        format.printf(({ timestamp, level, message, stack }) => {
-            return stack
-                ? `[${timestamp}] ${level.toUpperCase()} : ${message}\n${stack}`
-                : `[${timestamp}] ${level.toUpperCase()} : ${message}`;
-        })
-    ),
+  format: format.combine(
+    format.timestamp({
+      format: 'YYYY-MM-DD HH:mm:ss',
+    }),
+    format.errors({
+      stack: true,
+    }),
+    format.printf(({ timestamp, level, message, stack }) => {
+      return stack
+        ? `[${timestamp}] ${level.toUpperCase()} : ${message}\n${stack}`
+        : `[${timestamp}] ${level.toUpperCase()} : ${message}`;
+    }),
+  ),
 
-    transports: [
-        new transports.Console(),
+  transports: [
+    new transports.Console(),
 
-        new transports.File({
-            filename: "logs/framework.log"
-        })
-    ]
+    new transports.File({
+      filename: 'logs/framework.log',
+    }),
+  ],
 };

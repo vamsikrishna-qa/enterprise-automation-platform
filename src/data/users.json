@@ -1,0 +1,18 @@
+{
+  "validUser": {
+    "username": "qa.automation.user",
+    "email": "qa.automation.user@test-automation.dev",
+    "password": "Enterprise@2024"
+  },
+  "invalidUser": {
+    "username": "invalid.user",
+    "email": "invalid.user@test-automation.dev",
+    "password": "wrong-password"
+  },
+  "adminUser": {
+    "username": "qa.admin",
+    "email": "qa.admin@test-automation.dev",
+    "password": "Admin@Secure2024",
+    "role": "admin"
+  }
+}
